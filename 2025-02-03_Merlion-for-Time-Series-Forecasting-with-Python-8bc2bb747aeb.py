@@ -35,7 +35,7 @@ df = read_csv(url)
 df["date"] = pd.to_datetime(df["date"])
 df.set_index("date", inplace=True)
 # Resample to hourly frequency
-df = df.resample("H").mean()
+df = df.resample("h").mean()
 df["values"] = df["values"].interpolate()
 # Convert to Merlion TimeSeries format
 ts = TimeSeries.from_pd(df)
@@ -139,7 +139,7 @@ df["date"] = pd.to_datetime(df["date"])
 df.set_index("date", inplace=True)
 
 # Resample to hourly frequency
-df = df.resample("H").mean()
+df = df.resample("h").mean()
 df["values"] = df["values"].interpolate()
 
 # Remove outliers (values beyond 3 standard deviations)
