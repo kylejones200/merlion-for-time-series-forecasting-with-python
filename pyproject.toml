@@ -12,7 +12,6 @@ dependencies = [
     "salesforce-merlion>=2.0.4",
     "ts-datasets>=0.1.0",
     "anomsmith>=0.0.4",
-    "plotsmith>=0.1.5",
     "scikit-learn>=1.9.1",
 ]
 
