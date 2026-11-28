@@ -1,7 +1,11 @@
+from pathlib import Path
+
 import anomsmith as am
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import plotsmith as ps
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def main() -> None:
@@ -20,25 +24,15 @@ def main() -> None:
     )
     print("Anomaly Detection Model Comparison:")
     print(results.summary)
-    ps.plot_anomaly_comparison(
-        df,
-        value_col="value",
-        time_col="time",
-        ground_truth=df["anomaly"],
-        results=results,
-        title="Anomaly Detection Model Comparison - NASA SMAP Dataset",
-        figsize=(14, 8),
+    flagged = df[df["anomaly"] == 1]
+    fig, ax = plt.subplots(figsize=(14, 8))
+    ax.plot(df["time"], df["value"], label="value")
+    ax.scatter(
+        flagged["time"], flagged["value"], color="black", s=10, label="ground truth"
     )
-    ps.plot_anomaly_results(
-        df,
-        value_col="value",
-        time_col="time",
-        results=results,
-        models=models,
-        title="Individual Model Anomaly Detections",
-    )
-    # Summary: anomsmith/plotsmith replace manual per-library setup with compare_models()
-    # and plot_anomaly_comparison() for unified anomaly detection workflows.
+    ax.set(title="Machine Temperature with Ground-Truth Anomalies", xlabel="time", ylabel="value")
+    ax.legend()
+    plt.show()
 
 
 if __name__ == "__main__":
