@@ -24,6 +24,9 @@ from merlion.utils import TimeSeries
 from merlion.utils.time_series import TimeSeries
 from scipy.stats import norm
 from ts_datasets.forecast import M4
+from pathlib import Path
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def train_and_forecast(model, train_data, test_data):

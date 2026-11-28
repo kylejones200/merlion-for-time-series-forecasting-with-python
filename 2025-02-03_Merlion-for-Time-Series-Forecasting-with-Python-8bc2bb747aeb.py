@@ -21,6 +21,9 @@ from merlion.transform.sequence import TransformSequence
 from merlion.utils import TimeSeries
 from merlion.utils.time_series import TimeSeries
 from sklearn.model_selection import TimeSeriesSplit
+from pathlib import Path
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(

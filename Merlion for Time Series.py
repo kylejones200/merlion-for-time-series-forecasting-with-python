@@ -7,6 +7,9 @@ import logging
 import matplotlib.pyplot as plt
 from merlion.utils.time_series import TimeSeries
 from ts_datasets.forecast import M4
+from pathlib import Path
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def main():
